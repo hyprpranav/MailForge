@@ -3,7 +3,10 @@ const FileSync = require('lowdb/adapters/FileSync');
 const path = require('path');
 const fs = require('fs');
 
-const dataDir = path.join(__dirname, '../data');
+// Use Render's persistent disk when deployed, local data/ otherwise
+const dataDir = process.env.RENDER
+  ? '/data'
+  : path.join(__dirname, '../data');
 if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
 
 const adapter = new FileSync(path.join(dataDir, 'db.json'));
