@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MailForge – Admin Login</title>
+  <meta name="description" content="Secure admin login for MailForge, the professional bulk email sending platform by HARISH PRANAV S.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    .gradient-bg { background: linear-gradient(135deg, #1a0505 0%, #450a0a 35%, #7f1d1d 70%, #dc2626 100%); }
+    .glass { background: rgba(255,255,255,0.07); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.15); }
+    .floating { animation: floating 6s ease-in-out infinite; }
+    @keyframes floating { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    .blob1 { position:absolute; width:420px; height:420px; background:rgba(220,38,38,0.3); border-radius:50%; filter:blur(80px); top:-120px; right:-100px; animation: blobMove 8s ease-in-out infinite alternate; }
+    .blob2 { position:absolute; width:320px; height:320px; background:rgba(249,115,22,0.22); border-radius:50%; filter:blur(70px); bottom:-80px; left:-70px; animation: blobMove 10s ease-in-out infinite alternate-reverse; }
+    .blob3 { position:absolute; width:220px; height:220px; background:rgba(251,191,36,0.15); border-radius:50%; filter:blur(60px); bottom:30%; right:10%; animation: blobMove 12s ease-in-out infinite alternate; }
+    @keyframes blobMove { 0%{transform:translate(0,0) scale(1)} 100%{transform:translate(30px,20px) scale(1.12)} }
+    input:focus { outline:none; }
+    .input-field { background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); color:#fff; transition:all 0.3s; }
+    .input-field:focus { background:rgba(255,255,255,0.12); border-color:rgba(248,113,113,0.7); box-shadow:0 0 0 3px rgba(220,38,38,0.2); }
+    .input-field::placeholder { color:rgba(255,255,255,0.4); }
+    .btn-primary { background: linear-gradient(135deg, #dc2626, #b91c1c); transition: all 0.3s; }
+    .btn-primary:hover { background: linear-gradient(135deg, #b91c1c, #991b1b); transform:translateY(-1px); box-shadow:0 8px 25px rgba(220,38,38,0.5); }
+    .btn-primary:active { transform:translateY(0); }
+    .shake { animation: shake 0.4s; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-8px)} 40%,80%{transform:translateX(8px)} }
+    .logo-icon { background: linear-gradient(135deg, #dc2626, #f97316); }
+    .brand-accent { background: linear-gradient(135deg, #f97316, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  </style>
+</head>
+<body class="gradient-bg min-h-screen flex items-center justify-center relative overflow-hidden">
+  <div class="blob1"></div>
+  <div class="blob2"></div>
+  <div class="blob3"></div>
+
+  <div class="w-full max-w-md px-6 z-10">
+    <!-- Logo -->
+    <div class="text-center mb-8 floating">
+      <div class="logo-icon inline-flex items-center justify-center w-20 h-20 rounded-2xl mb-4 shadow-2xl">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+      </div>
+      <h1 class="text-4xl font-extrabold text-white tracking-tight">Mail<span class="brand-accent">Forge</span></h1>
+      <p class="text-red-200/70 mt-1 text-sm font-medium">Professional Email Campaign Platform</p>
+      <p class="text-red-300/50 mt-1 text-xs">by <span class="text-orange-300/80 font-semibold">HARISH PRANAV S</span></p>
+    </div>
+
+    <!-- Login Card -->
+    <div class="glass rounded-3xl p-8 shadow-2xl">
+      <h2 class="text-xl font-semibold text-white mb-6">Sign in to Admin Panel</h2>
+
+      <div id="errorMsg" class="hidden mb-4 px-4 py-3 rounded-xl bg-red-500/20 border border-red-400/40 text-red-200 text-sm flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span id="errorText">Invalid credentials</span>
+      </div>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-red-200/80 text-sm font-medium mb-2">Username or Email</label>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-red-300/60">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            </span>
+            <input id="username" type="text" class="input-field w-full pl-10 pr-4 py-3 rounded-xl text-sm" placeholder="hyprpranav or email...">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-red-200/80 text-sm font-medium mb-2">Password</label>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-red-300/60">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </span>
+            <input id="password" type="password" class="input-field w-full pl-10 pr-12 py-3 rounded-xl text-sm" placeholder="Password">
+            <button type="button" id="togglePwd" class="absolute right-3 top-1/2 -translate-y-1/2 text-red-300/60 hover:text-white transition-colors">
+              <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="loginBtn" class="btn-primary w-full py-3 rounded-xl text-white font-semibold text-sm mt-2 flex items-center justify-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+          Sign In
+        </button>
+      </form>
+
+      <p class="text-center text-red-300/40 text-xs mt-6">MailForge &bull; Admin Access Only</p>
+    </div>
+
+    <p class="text-center text-red-300/30 text-xs mt-4">MailForge &bull; Built by <span class="text-orange-400/60">PRANAV</span> &bull; 2026</p>
+  </div>
+
+  <script>
+    document.getElementById('togglePwd').addEventListener('click', () => {
+      const pwd = document.getElementById('password');
+      pwd.type = pwd.type === 'password' ? 'text' : 'password';
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      const errMsg = document.getElementById('errorMsg');
+      const errText = document.getElementById('errorText');
+      btn.disabled = true;
+      btn.innerHTML = '<svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg> Signing in...';
+
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: document.getElementById('username').value, password: document.getElementById('password').value })
+        });
+        const data = await res.json();
+        if (data.success) {
+          window.location.href = '/dashboard';
+        } else {
+          errText.textContent = data.message || 'Invalid credentials';
+          errMsg.classList.remove('hidden');
+          document.querySelector('.glass').classList.add('shake');
+          setTimeout(() => document.querySelector('.glass').classList.remove('shake'), 400);
+          btn.disabled = false;
+          btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg> Sign In';
+        }
+      } catch {
+        errText.textContent = 'Server error. Please try again.';
+        errMsg.classList.remove('hidden');
+        btn.disabled = false;
+        btn.innerHTML = 'Sign In';
+      }
+    });
+
+    // Check if already logged in
+    fetch('/api/check-session').then(r=>r.json()).then(d=>{ if(d.loggedIn) window.location.href='/dashboard'; });
+  </script>
+</body>
+</html>

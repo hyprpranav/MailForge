@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MailForge – Dashboard</title>
+  <meta name="description" content="Admin dashboard for MailForge – professional bulk email campaigns by HARISH PRANAV S.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            indigo: { 50:'#eef2ff',100:'#e0e7ff',200:'#c7d2fe',300:'#a5b4fc',400:'#818cf8',500:'#6366f1',600:'#4f46e5',700:'#4338ca',800:'#3730a3',900:'#312e81' },
+            flame: { 50:'#fff7ed',100:'#ffedd5',400:'#fb923c',500:'#f97316',600:'#ea580c',700:'#c2410c',800:'#9a3412',900:'#7c2d12' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-800 dark:text-gray-100 transition-colors duration-300" style="font-family:'Inter',sans-serif;">
+
+<!-- SIDEBAR -->
+<div id="sidebar" class="fixed top-0 left-0 h-full w-64 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 shadow-xl z-40 flex flex-col transition-all duration-300">
+  <!-- Logo -->
+  <div class="px-6 py-5 border-b border-gray-100 dark:border-gray-800">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      </div>
+      <div>
+        <p class="font-bold text-gray-900 dark:text-white text-sm">Mail<span style="background:linear-gradient(135deg,#f97316,#dc2626);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Forge</span></p>
+        <p class="text-xs text-gray-400">by PRANAV &bull; Admin</p>
+      </div>
+    </div>
+  </div>
+  <!-- Nav -->
+  <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+    <button onclick="showSection('overview')" class="nav-btn active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all" data-section="overview">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      Overview
+    </button>
+    <button onclick="showSection('config')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all" data-section="config">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      Sender Config
+    </button>
+    <button onclick="showSection('receivers')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all" data-section="receivers">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      Receivers
+    </button>
+    <button onclick="showSection('template')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all" data-section="template">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+      Email Template
+    </button>
+    <button onclick="showSection('builder')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all" data-section="builder">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+      Custom Builder
+    </button>
+    <button onclick="showSection('send')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all" data-section="send">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+      Send Emails
+    </button>
+    <button onclick="showSection('history')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all" data-section="history">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      History
+    </button>
+  </nav>
+  <!-- Dark Mode + Logout -->
+  <div class="p-4 border-t border-gray-100 dark:border-gray-800 space-y-2">
+    <button onclick="toggleDark()" id="darkToggle" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all">
+      <svg id="darkIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      <span id="darkLabel">Dark Mode</span>
+    </button>
+    <button onclick="doLogout()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+      Logout
+    </button>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="ml-64 min-h-screen">
+  <!-- Top bar -->
+  <header class="sticky top-0 z-30 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 px-8 py-4 flex items-center justify-between">
+    <div>
+      <h1 id="pageTitle" class="text-xl font-bold text-gray-900 dark:text-white">Overview</h1>
+      <p id="pageSubtitle" class="text-sm text-gray-400">Welcome back, <span class="font-semibold text-orange-500">PRANAV</span></p>
+    </div>
+    <div class="flex items-center gap-3">
+      <div id="toastContainer" class="fixed top-4 right-4 z-50 space-y-2"></div>
+      <div class="w-9 h-9 rounded-full bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-white font-bold text-sm" title="HARISH PRANAV S">P</div>
+    </div>
+  </header>
+
+  <main class="p-8">
+
+    <!-- ── OVERVIEW ── -->
+    <section id="sec-overview" class="section-panel">
+      <!-- Stats Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
+        <div class="card p-6 rounded-2xl flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div>
+            <p class="text-2xl font-bold text-gray-900 dark:text-white" id="statTotal">–</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Total Receivers</p>
+          </div>
+        </div>
+        <div class="card p-6 rounded-2xl flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-green-100 dark:bg-green-900/40 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <p class="text-2xl font-bold text-gray-900 dark:text-white" id="statSentToday">–</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Sent Today</p>
+          </div>
+        </div>
+        <div class="card p-6 rounded-2xl flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div>
+            <p class="text-lg font-bold text-gray-900 dark:text-white truncate max-w-[140px]" id="statLastCampaign">–</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Last Campaign</p>
+          </div>
+        </div>
+        <div class="card p-6 rounded-2xl flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-violet-100 dark:bg-violet-900/40 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-violet-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/></svg>
+          </div>
+          <div>
+            <p class="text-sm font-bold text-gray-900 dark:text-white truncate max-w-[140px]" id="statSender">–</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Configured Sender</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="card p-6 rounded-2xl cursor-pointer hover:shadow-lg transition-all" onclick="showSection('config')">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 dark:text-white mb-1">Configure Sender</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Set up your SMTP/Gmail credentials</p>
+        </div>
+        <div class="card p-6 rounded-2xl cursor-pointer hover:shadow-lg transition-all" onclick="showSection('receivers')">
+          <div class="w-10 h-10 rounded-xl bg-blue-500 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 dark:text-white mb-1">Add Receivers</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Import emails via paste, file, or Google Sheet</p>
+        </div>
+        <div class="card p-6 rounded-2xl cursor-pointer hover:shadow-lg transition-all" onclick="showSection('send')">
+          <div class="w-10 h-10 rounded-xl bg-green-500 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 dark:text-white mb-1">Send Campaign</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Launch your bulk email campaign</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SENDER CONFIG ── -->
+    <section id="sec-config" class="section-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="card p-6 rounded-2xl">
+          <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-5 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-indigo-500 flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg></span>
+            Sender Configuration
+          </h2>
+          <form id="configForm" class="space-y-4">
+            <div class="form-group">
+              <label class="form-label">Sender Name</label>
+              <input id="cfg_name" type="text" placeholder="Event Team" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Sender Email</label>
+              <input id="cfg_email" type="email" placeholder="yourmail@gmail.com" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">SMTP Host</label>
+              <select id="cfg_smtp" class="form-input">
+                <option value="smtp.gmail.com">Gmail (smtp.gmail.com)</option>
+                <option value="smtp-mail.outlook.com">Outlook (smtp-mail.outlook.com)</option>
+                <option value="smtp.mail.yahoo.com">Yahoo (smtp.mail.yahoo.com)</option>
+                <option value="smtp.zoho.com">Zoho (smtp.zoho.com)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">App Password (16-digit)</label>
+              <input id="cfg_pass" type="password" placeholder="xxxx xxxx xxxx xxxx" class="form-input">
+            </div>
+            <button type="submit" class="btn-primary w-full py-2.5 rounded-xl text-sm font-semibold">Save Configuration</button>
+          </form>
+        </div>
+
+        <div class="card p-6 rounded-2xl">
+          <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-5 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-green-500 flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
+            Test Email
+          </h2>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Send a test email to verify your sender configuration is working correctly.</p>
+          <div class="form-group mb-4">
+            <label class="form-label">Test Receiver Email</label>
+            <input id="testReceiver" type="email" placeholder="test@example.com" class="form-input">
+          </div>
+          <button onclick="sendTestEmail()" id="testEmailBtn" class="btn-success w-full py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+            Send Test Email
+          </button>
+          <div id="testResult" class="mt-4 hidden"></div>
+
+          <div class="mt-6 p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700 rounded-xl">
+            <p class="text-xs text-amber-700 dark:text-amber-300 font-medium mb-1">⚠️ Gmail Users</p>
+            <p class="text-xs text-amber-600 dark:text-amber-400">You must generate an App Password at myaccount.google.com → Security → 2-Step Verification → App Passwords. Your regular Gmail password will NOT work.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── RECEIVERS ── -->
+    <section id="sec-receivers" class="section-panel hidden">
+      <!-- Import Methods -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-6">
+        <!-- Paste -->
+        <div class="card p-5 rounded-2xl">
+          <h3 class="font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-md bg-indigo-500 flex items-center justify-center text-white text-xs font-bold">1</span>
+            Paste Emails
+          </h3>
+          <textarea id="pasteArea" rows="6" placeholder="example1@gmail.com&#10;example2@gmail.com&#10;example3@gmail.com" class="form-input resize-none text-xs"></textarea>
+          <button onclick="importPaste()" class="btn-primary w-full py-2 rounded-xl text-sm font-medium mt-3">Import Emails</button>
+        </div>
+        <!-- Upload -->
+        <div class="card p-5 rounded-2xl">
+          <h3 class="font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-md bg-blue-500 flex items-center justify-center text-white text-xs font-bold">2</span>
+            Upload File
+          </h3>
+          <label class="block border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl p-5 text-center cursor-pointer hover:border-indigo-400 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-400 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+            <p class="text-sm text-gray-500 dark:text-gray-400"><span class="text-indigo-500 font-medium">Click to upload</span> CSV, TXT, or XLSX</p>
+            <input id="fileInput" type="file" accept=".csv,.txt,.xlsx,.xls" class="hidden" onchange="importFile()">
+          </label>
+          <p id="fileName" class="text-xs text-gray-400 mt-2 text-center">No file selected</p>
+        </div>
+        <!-- Google Sheet -->
+        <div class="card p-5 rounded-2xl">
+          <h3 class="font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-md bg-green-500 flex items-center justify-center text-white text-xs font-bold">3</span>
+            Google Sheet
+          </h3>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">Paste a public Google Sheet link. Emails should be in Column A.</p>
+          <input id="sheetUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/..." class="form-input text-xs mb-3">
+          <button onclick="importSheet()" class="btn-success w-full py-2 rounded-xl text-sm font-medium">Fetch Emails</button>
+          <p class="text-xs text-amber-500 mt-2">⚠️ Sheet must be publicly accessible (Share → Anyone with link)</p>
+        </div>
+      </div>
+
+      <!-- Receiver Table -->
+      <div class="card rounded-2xl overflow-hidden">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-gray-800">
+          <h3 class="font-semibold text-gray-900 dark:text-white">Receiver List (<span id="recCount">0</span>)</h3>
+          <button onclick="clearAllReceivers()" class="text-sm text-red-500 hover:text-red-700 font-medium flex items-center gap-1 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            Clear All
+          </button>
+        </div>
+        <div class="overflow-x-auto max-h-96 overflow-y-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-gray-50 dark:bg-gray-800 sticky top-0">
+              <tr>
+                <th class="text-left px-6 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">#</th>
+                <th class="text-left px-6 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Email Address</th>
+                <th class="text-left px-6 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Status</th>
+                <th class="text-right px-6 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Action</th>
+              </tr>
+            </thead>
+            <tbody id="receiverTableBody" class="divide-y divide-gray-100 dark:divide-gray-800">
+              <tr><td colspan="4" class="px-6 py-10 text-center text-gray-400 text-sm">No receivers added yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TEMPLATE ── -->
+    <section id="sec-template" class="section-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <div class="lg:col-span-3 space-y-5">
+          <!-- Template Picker -->
+          <div class="card p-5 rounded-2xl">
+            <h3 class="font-semibold text-gray-900 dark:text-white mb-4">Choose Design Template</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div class="tpl-card selected" data-tpl="1" onclick="selectTemplate(1)">
+                <div class="h-14 bg-white border-2 border-indigo-300 rounded-lg flex items-center justify-center mb-2"><div class="w-10 h-1 bg-gray-300 rounded"></div></div>
+                <p class="text-xs text-center font-medium text-gray-700 dark:text-gray-300">Simple Clean</p>
+              </div>
+              <div class="tpl-card" data-tpl="2" onclick="selectTemplate(2)">
+                <div class="h-14 bg-gradient-to-b from-indigo-500 to-blue-600 rounded-lg mb-2 flex items-end justify-center pb-1"><div class="w-8 h-1 bg-white/50 rounded"></div></div>
+                <p class="text-xs text-center font-medium text-gray-700 dark:text-gray-300">Event Invite</p>
+              </div>
+              <div class="tpl-card" data-tpl="3" onclick="selectTemplate(3)">
+                <div class="h-14 bg-gray-100 dark:bg-gray-700 rounded-lg mb-2 flex items-center justify-center"><div class="w-10 h-8 bg-white dark:bg-gray-600 rounded shadow-sm"></div></div>
+                <p class="text-xs text-center font-medium text-gray-700 dark:text-gray-300">Confirmation</p>
+              </div>
+              <div class="tpl-card" data-tpl="4" onclick="selectTemplate(4)">
+                <div class="h-14 bg-gray-800 rounded-lg mb-2 flex flex-col justify-between p-1"><div class="w-full h-1.5 bg-indigo-500 rounded"></div><div class="w-8 h-1 bg-gray-500 rounded"></div><div class="w-full h-1.5 bg-gray-600 rounded"></div></div>
+                <p class="text-xs text-center font-medium text-gray-700 dark:text-gray-300">Corporate</p>
+              </div>
+              <div class="tpl-card" data-tpl="5" onclick="selectTemplate(5)">
+                <div class="h-14 bg-gradient-to-b from-red-700 to-red-900 rounded-lg mb-2 flex flex-col justify-between p-1.5"><div class="w-full h-1.5 bg-gradient-to-r from-yellow-400 to-orange-500 rounded"></div><div class="w-10 h-1 bg-red-400/60 rounded mx-auto"></div><div class="w-full h-1.5 bg-red-800/60 rounded"></div></div>
+                <p class="text-xs text-center font-medium text-red-600 dark:text-red-400">🔥 Red Flames</p>
+              </div>
+              <div class="tpl-card" data-tpl="6" onclick="selectTemplate(6)">
+                <div class="h-14 bg-gradient-to-b from-orange-500 to-orange-800 rounded-lg mb-2 flex flex-col justify-between p-1.5"><div class="w-full h-1.5 bg-gradient-to-r from-yellow-300 to-orange-400 rounded"></div><div class="w-10 h-1 bg-orange-300/60 rounded mx-auto"></div><div class="w-full h-1.5 bg-orange-900/60 rounded"></div></div>
+                <p class="text-xs text-center font-medium text-orange-600 dark:text-orange-400">🌅 Sunrise</p>
+              </div>
+              <div class="tpl-card" data-tpl="7" onclick="selectTemplate(7)">
+                <div class="h-14 bg-gradient-to-b from-red-950 to-black rounded-lg mb-2 flex flex-col justify-between p-1.5" style="border:1px solid rgba(220,38,38,0.4);"><div class="w-full h-1.5 bg-gradient-to-r from-red-700 via-orange-500 to-red-700 rounded"></div><div style="text-align:center;font-size:12px;line-height:2;">⚠️</div><div class="w-8 h-1 bg-red-700/60 rounded mx-auto"></div></div>
+                <p class="text-xs text-center font-medium text-red-500 dark:text-red-400">⚠️ Emergency</p>
+              </div>
+              <div class="tpl-card" data-tpl="8" onclick="selectTemplate(8)">
+                <div class="h-14 bg-gradient-to-b from-blue-900 to-slate-900 rounded-lg mb-2 flex flex-col justify-between p-1.5" style="border:1px solid rgba(59,130,246,0.3);"><div class="w-full h-1.5 bg-gradient-to-r from-blue-500 to-cyan-400 rounded"></div><div class="w-10 h-1 bg-blue-400/50 rounded mx-auto mt-2"></div><div class="w-8 h-1 bg-blue-600/40 rounded mx-auto"></div></div>
+                <p class="text-xs text-center font-medium text-blue-500 dark:text-blue-400">📩 Request</p>
+              </div>
+              <div class="tpl-card" data-tpl="9" onclick="selectTemplate(9)">
+                <div class="h-14 rounded-lg mb-2 flex flex-col justify-between p-1.5" style="background:radial-gradient(ellipse at top,#1a0845,#03001a);border:1px solid rgba(139,92,246,0.5);"><div class="w-full h-1.5 bg-gradient-to-r from-purple-700 via-violet-400 to-purple-700 rounded"></div><div style="text-align:center;font-size:11px;line-height:2.2;opacity:0.7;">✦ ✧ ✦</div><div class="w-8 h-1 bg-purple-600/40 rounded mx-auto"></div></div>
+                <p class="text-xs text-center font-medium text-purple-400">🌌 Galaxy</p>
+              </div>
+              <div class="tpl-card" data-tpl="10" onclick="selectTemplate(10)">
+                <div class="h-14 rounded-lg mb-2 flex flex-col justify-between p-1.5" style="background:linear-gradient(180deg,#052e16,#071a10);border:1px solid rgba(34,197,94,0.3);"><div class="w-full h-1.5 bg-gradient-to-r from-green-700 via-green-400 to-green-700 rounded"></div><div style="text-align:center;font-size:12px;line-height:2.2;">🌿</div><div class="w-8 h-1 bg-green-600/40 rounded mx-auto"></div></div>
+                <p class="text-xs text-center font-medium text-green-500 dark:text-green-400">🌿 Forest</p>
+              </div>
+              <div class="tpl-card border-2 border-dashed border-indigo-300 dark:border-indigo-700" data-tpl="0" onclick="selectTemplate(0)">
+                <div class="h-14 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-gray-800 dark:to-gray-700 rounded-lg mb-2 flex items-center justify-center">
+                  <span style="font-size:22px;">🎨</span>
+                </div>
+                <p class="text-xs text-center font-medium text-indigo-600 dark:text-indigo-400">Custom Builder</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Email Content -->
+          <div class="card p-5 rounded-2xl">
+            <h3 class="font-semibold text-gray-900 dark:text-white mb-4">Email Content</h3>
+            <div class="space-y-4">
+              <div class="form-group">
+                <label class="form-label">Email Subject</label>
+                <input id="tpl_subject" type="text" placeholder="Event Confirmation – You're registered!" class="form-input">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Heading</label>
+                <input id="tpl_heading" type="text" placeholder="Welcome aboard! 🎉" class="form-input">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Body</label>
+                <!-- Rich Text Toolbar -->
+                <div class="flex gap-1 mb-2 p-2 bg-gray-100 dark:bg-gray-800 rounded-lg flex-wrap">
+                  <button onclick="fmtDoc('bold')" class="rich-btn font-bold">B</button>
+                  <button onclick="fmtDoc('italic')" class="rich-btn italic">I</button>
+                  <button onclick="fmtDoc('underline')" class="rich-btn underline">U</button>
+                  <button onclick="fmtDoc('strikeThrough')" class="rich-btn line-through">S</button>
+                  <button onclick="fmtInsertLink()" class="rich-btn text-indigo-500">🔗</button>
+                  <button onclick="fmtDoc('insertUnorderedList')" class="rich-btn">• List</button>
+                  <button onclick="fmtDoc('justifyLeft')" class="rich-btn">◀</button>
+                  <button onclick="fmtDoc('justifyCenter')" class="rich-btn">⚌</button>
+                  <button onclick="fmtDoc('justifyRight')" class="rich-btn">▶</button>
+                </div>
+                <div id="richEditor" contenteditable="true" class="form-input min-h-[120px] rounded-xl" style="line-height:1.6;" oninput="syncEditor()">Thank you for confirming your attendance. We look forward to seeing you at the event!</div>
+              </div>
+              <!-- CTA Link -->
+              <div class="p-4 bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-700 rounded-xl">
+                <div class="flex items-center gap-2 mb-3">
+                  <input type="checkbox" id="cta_enabled" class="w-4 h-4 accent-indigo-500" onchange="refreshPreview()">
+                  <label for="cta_enabled" class="form-label mb-0 text-indigo-700 dark:text-indigo-300 font-semibold">🔗 Add CTA Button / Follow Link</label>
+                </div>
+                <div id="ctaFields" class="space-y-2">
+                  <input id="cta_url" type="url" placeholder="https://your-website.com" class="form-input text-sm" oninput="refreshPreview()">
+                  <input id="cta_text" type="text" placeholder="Button text e.g. Visit Website" class="form-input text-sm" oninput="refreshPreview()">
+                </div>
+              </div>
+              <button onclick="saveTemplate()" class="btn-primary w-full py-2.5 rounded-xl text-sm font-semibold">Save Template</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preview -->
+        <div class="lg:col-span-2">
+          <div class="card p-5 rounded-2xl sticky top-24">
+            <h3 class="font-semibold text-gray-900 dark:text-white mb-4">Email Preview</h3>
+            <div class="border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden" style="height:420px;">
+              <iframe id="previewFrame" class="w-full h-full" title="Email Preview"></iframe>
+            </div>
+            <button onclick="refreshPreview()" class="mt-3 w-full py-2 rounded-xl text-sm font-medium text-indigo-500 border border-indigo-300 dark:border-indigo-700 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-all">↻ Refresh Preview</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CUSTOM BUILDER ── -->
+    <section id="sec-builder" class="section-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <!-- Controls -->
+        <div class="lg:col-span-3 space-y-5">
+          <div class="card p-5 rounded-2xl">
+            <h3 class="font-semibold text-gray-900 dark:text-white mb-1">🎨 Custom Template Builder</h3>
+            <p class="text-xs text-gray-400 mb-5">Design your own email layout — pick colors, size, links, and more.</p>
+
+            <!-- Colors Row -->
+            <div class="grid grid-cols-2 gap-4 mb-4">
+              <div class="form-group">
+                <label class="form-label">Header Background</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="b_header_bg" value="#dc2626" class="w-10 h-9 rounded-lg border-none cursor-pointer bg-transparent" oninput="updateBuilderPreview()">
+                  <input type="text" id="b_header_bg_txt" value="#dc2626" class="form-input text-xs flex-1" oninput="syncColorPicker('b_header_bg','b_header_bg_txt');updateBuilderPreview()">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Header Text Color</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="b_header_text" value="#ffffff" class="w-10 h-9 rounded-lg border-none cursor-pointer" oninput="updateBuilderPreview()">
+                  <input type="text" id="b_header_text_txt" value="#ffffff" class="form-input text-xs flex-1" oninput="syncColorPicker('b_header_text','b_header_text_txt');updateBuilderPreview()">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Card Background</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="b_card_bg" value="#ffffff" class="w-10 h-9 rounded-lg border-none cursor-pointer" oninput="updateBuilderPreview()">
+                  <input type="text" id="b_card_bg_txt" value="#ffffff" class="form-input text-xs flex-1" oninput="syncColorPicker('b_card_bg','b_card_bg_txt');updateBuilderPreview()">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Body Text Color</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="b_body_text" value="#374151" class="w-10 h-9 rounded-lg border-none cursor-pointer" oninput="updateBuilderPreview()">
+                  <input type="text" id="b_body_text_txt" value="#374151" class="form-input text-xs flex-1" oninput="syncColorPicker('b_body_text','b_body_text_txt');updateBuilderPreview()">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Accent / Divider Color</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="b_accent" value="#f97316" class="w-10 h-9 rounded-lg border-none cursor-pointer" oninput="updateBuilderPreview()">
+                  <input type="text" id="b_accent_txt" value="#f97316" class="form-input text-xs flex-1" oninput="syncColorPicker('b_accent','b_accent_txt');updateBuilderPreview()">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Footer Background</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="b_footer_bg" value="#1f2937" class="w-10 h-9 rounded-lg border-none cursor-pointer" oninput="updateBuilderPreview()">
+                  <input type="text" id="b_footer_bg_txt" value="#1f2937" class="form-input text-xs flex-1" oninput="syncColorPicker('b_footer_bg','b_footer_bg_txt');updateBuilderPreview()">
+                </div>
+              </div>
+            </div>
+
+            <!-- Sliders -->
+            <div class="space-y-4 mb-4">
+              <div class="form-group">
+                <label class="form-label">Email Width: <span id="b_width_val">600</span>px</label>
+                <input type="range" id="b_email_width" min="480" max="700" value="600" class="w-full accent-indigo-500" oninput="document.getElementById('b_width_val').textContent=this.value;updateBuilderPreview()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Card Corner Radius: <span id="b_radius_val">16</span>px</label>
+                <input type="range" id="b_card_radius" min="0" max="32" value="16" class="w-full accent-indigo-500" oninput="document.getElementById('b_radius_val').textContent=this.value;updateBuilderPreview()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Body Font Size: <span id="b_fontsize_val">15</span>px</label>
+                <input type="range" id="b_font_size" min="12" max="20" value="15" class="w-full accent-indigo-500" oninput="document.getElementById('b_fontsize_val').textContent=this.value;updateBuilderPreview()">
+              </div>
+            </div>
+
+            <!-- CTA Button -->
+            <div class="p-4 bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-700 rounded-xl mb-4">
+              <div class="flex items-center gap-2 mb-3">
+                <input type="checkbox" id="b_cta_enabled" class="w-4 h-4 accent-orange-500" onchange="updateBuilderPreview()">
+                <label for="b_cta_enabled" class="form-label mb-0 text-orange-700 dark:text-orange-300 font-semibold">🔗 Add CTA Button</label>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="b_cta_text" type="text" placeholder="Button label" value="Click Here" class="form-input text-sm" oninput="updateBuilderPreview()">
+                <input id="b_cta_url" type="url" placeholder="https://..." class="form-input text-sm" oninput="updateBuilderPreview()">
+                <div class="flex items-center gap-2">
+                  <input type="color" id="b_cta_bg" value="#dc2626" class="w-10 h-9 rounded-lg border-none cursor-pointer" oninput="updateBuilderPreview()">
+                  <span class="text-xs text-gray-500 dark:text-gray-400">Button color</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="b_cta_text_color" value="#ffffff" class="w-10 h-9 rounded-lg border-none cursor-pointer" oninput="updateBuilderPreview()">
+                  <span class="text-xs text-gray-500 dark:text-gray-400">Text color</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Info Box -->
+            <div class="p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700 rounded-xl mb-4">
+              <div class="flex items-center gap-2 mb-3">
+                <input type="checkbox" id="b_show_info" class="w-4 h-4 accent-blue-500" onchange="updateBuilderPreview()">
+                <label for="b_show_info" class="form-label mb-0 text-blue-700 dark:text-blue-300 font-semibold">📌 Add Info/Note Box</label>
+              </div>
+              <textarea id="b_info_text" rows="2" placeholder="e.g. Please bring your ID card to the event..." class="form-input text-sm resize-none" oninput="updateBuilderPreview()"></textarea>
+            </div>
+
+            <div class="flex gap-3">
+              <button onclick="saveCustomTemplate()" class="btn-primary flex-1 py-2.5 rounded-xl text-sm font-semibold">💾 Save Custom Template</button>
+              <button onclick="useCustomTemplate()" class="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-purple-500 to-indigo-600 text-white hover:from-purple-600 hover:to-indigo-700 transition-all">✅ Use This Template</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Preview -->
+        <div class="lg:col-span-2">
+          <div class="card p-5 rounded-2xl sticky top-24">
+            <h3 class="font-semibold text-gray-900 dark:text-white mb-4">Live Preview</h3>
+            <div class="border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden" style="height:460px;">
+              <iframe id="builderPreviewFrame" class="w-full h-full" title="Custom Template Preview"></iframe>
+            </div>
+            <p class="text-xs text-gray-400 mt-2 text-center">Preview uses current email subject/heading/body from Template section</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SEND ── -->
+    <section id="sec-send" class="section-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="card p-6 rounded-2xl">
+          <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-5">Send Bulk Emails</h2>
+          <div class="space-y-4">
+            <div class="form-group">
+              <label class="form-label">Campaign Name</label>
+              <input id="send_campaign" type="text" placeholder="Spring Event 2026" class="form-input">
+            </div>
+            <div class="p-4 bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-700 rounded-xl">
+              <p class="text-sm text-indigo-700 dark:text-indigo-300 font-medium">Ready to send</p>
+              <p class="text-sm text-indigo-600 dark:text-indigo-400 mt-1">Receivers: <strong id="sendRecCount">0</strong> | Template: <strong id="sendTplName">–</strong></p>
+              <p class="text-xs text-indigo-500 dark:text-indigo-400 mt-1">2-second delay between each email to avoid spam</p>
+            </div>
+            <button onclick="confirmSend()" id="sendBtn" class="w-full py-3 rounded-xl text-white font-semibold text-sm bg-gradient-to-r from-indigo-500 to-violet-600 hover:from-indigo-600 hover:to-violet-700 shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+              Send Emails
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress & Results -->
+        <div class="card p-6 rounded-2xl">
+          <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Sending Progress</h2>
+          <div id="progressArea" class="hidden">
+            <div class="flex justify-between text-sm text-gray-600 dark:text-gray-400 mb-2">
+              <span id="progressLabel">Sending...</span>
+              <span id="progressPct">0%</span>
+            </div>
+            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3 mb-4 overflow-hidden">
+              <div id="progressBar" class="h-3 rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-500" style="width:0%"></div>
+            </div>
+          </div>
+          <div id="noProgress" class="flex flex-col items-center justify-center py-10 text-gray-400">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mb-3 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+            <p class="text-sm">No campaign running</p>
+          </div>
+          <div id="sendResultsTable" class="max-h-72 overflow-y-auto hidden">
+            <table class="w-full text-sm">
+              <thead class="sticky top-0 bg-gray-50 dark:bg-gray-800">
+                <tr>
+                  <th class="text-left px-3 py-2 text-xs font-semibold text-gray-500 uppercase">Email</th>
+                  <th class="text-left px-3 py-2 text-xs font-semibold text-gray-500 uppercase">Status</th>
+                  <th class="text-left px-3 py-2 text-xs font-semibold text-gray-500 uppercase">Time</th>
+                </tr>
+              </thead>
+              <tbody id="sendResultsBody" class="divide-y divide-gray-100 dark:divide-gray-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── HISTORY ── -->
+    <section id="sec-history" class="section-panel hidden">
+      <div class="card rounded-2xl overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
+          <h2 class="font-bold text-gray-900 dark:text-white">Email History</h2>
+          <button onclick="loadHistory()" class="text-sm text-indigo-500 font-medium hover:text-indigo-700 transition-colors">↻ Refresh</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-gray-50 dark:bg-gray-800">
+              <tr>
+                <th class="text-left px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Campaign</th>
+                <th class="text-left px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Subject</th>
+                <th class="text-left px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Sender</th>
+                <th class="text-left px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Total</th>
+                <th class="text-left px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Sent</th>
+                <th class="text-left px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Failed</th>
+                <th class="text-left px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Date</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody" class="divide-y divide-gray-100 dark:divide-gray-800">
+              <tr><td colspan="7" class="px-6 py-10 text-center text-gray-400">No history yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ── CONFIRM MODAL ── -->
+<div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm">
+  <div class="bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-2xl max-w-md w-full mx-4 transform transition-all">
+    <div class="text-center mb-6">
+      <div class="w-16 h-16 rounded-full bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center mx-auto mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+      </div>
+      <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Confirm Send</h3>
+      <p id="confirmText" class="text-gray-500 dark:text-gray-400 text-sm">You are about to send emails to <strong id="confirmCount">0</strong> recipients. Do you want to continue?</p>
+    </div>
+    <div class="flex gap-3">
+      <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 font-medium text-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition-all">Cancel</button>
+      <button onclick="startSend()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-red-500 to-orange-500 text-white font-semibold text-sm hover:from-red-600 hover:to-orange-600 transition-all">Send Now</button>
+    </div>
+  </div>
+</div>
+
+<script src="/script.js"></script>
+</body>
+</html>
